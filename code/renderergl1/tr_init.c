@@ -335,7 +335,6 @@ NOTE TTimo
 some thoughts about the screenshots system:
 screenshots get written in fs_homedatapath + fs_gamedir
 vanilla q3 .. baseq3/screenshots/ *.tga
-team arena .. missionpack/screenshots/ *.tga
 
 two commands: "screenshot" and "screenshotJPEG"
 we use statics to store a count and start writing the first screenshot/screenshot????.tga (.jpg) available

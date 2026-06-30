@@ -24,8 +24,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
  *
  * desc:		handle based filesystem for Quake III Arena 
  *
- * $Archive: /MissionPack/code/qcommon/files.c $
- *
  *****************************************************************************/
 
 
@@ -91,7 +89,6 @@ calls to FS_AddGameDirectory
 Additionally, we search in several subdirectories:
 current game is the current mode
 base game is a variable to allow mods based on other mods
-(such as baseq3 + missionpack content combination in a mod for instance)
 BASEGAME is the hardcoded base game ("baseq3")
 
 e.g. the qpath "sound/newstuff/test.wav" would be searched for in the following places:
@@ -188,13 +185,6 @@ static const unsigned int pak_checksums[] = {
 	977125798u
 };
 
-static const unsigned int missionpak_checksums[] =
-{
-	2430342401u,
-	511014160u,
-	2662638993u,
-	1438664554u
-};
 #endif
 
 // if this is defined, the executable positively won't work with any paks other
@@ -3130,11 +3120,7 @@ qboolean FS_ComparePaks( char *neededpaks, int len, qboolean dlstring ) {
 		havepak = qfalse;
 
 		// never autodownload any of the id paks
-		if(FS_idPak(fs_serverReferencedPakNames[i], BASEGAME, NUM_ID_PAKS)
-#ifndef STANDALONE
-				|| FS_idPak(fs_serverReferencedPakNames[i], BASETA, NUM_TA_PAKS)
-#endif
-			)
+		if(FS_idPak(fs_serverReferencedPakNames[i], BASEGAME, NUM_ID_PAKS))
 		{
 			continue;
 		}
@@ -3542,7 +3528,7 @@ static void FS_CheckPak0( void )
 	pack_t		*curpack;
 	const char	*pakBasename;
 	qboolean founddemo = qfalse;
-	unsigned int foundPak = 0, foundTA = 0;
+	unsigned int foundPak = 0;
 	qboolean installHome = qfalse;
 	char *installPath;
 
@@ -3590,23 +3576,6 @@ static void FS_CheckPak0( void )
 
 			foundPak |= 1<<(pakBasename[3]-'0');
 		}
-		else if(!Q_stricmpn(curpack->pakGamename, BASETA, MAX_OSPATH)
-				&& strlen(pakBasename) == 4 && !Q_stricmpn(pakBasename, "pak", 3)
-				&& pakBasename[3] >= '0' && pakBasename[3] <= '0' + NUM_TA_PAKS - 1)
-
-		{
-			if(curpack->checksum != missionpak_checksums[pakBasename[3]-'0'])
-			{
-				Com_Printf("\n\n"
-						"**************************************************\n"
-						"WARNING: " BASETA "/pak%d.pk3 is present but its checksum (%u)\n"
-						"is not correct. Please re-install Team Arena\n"
-						"**************************************************\n\n\n",
-						pakBasename[3]-'0', curpack->checksum );				
-			}
-
-			foundTA |= 1 << (pakBasename[3]-'0');
-		}
 		else
 		{
 			int index;
@@ -3630,26 +3599,10 @@ static void FS_CheckPak0( void )
 					foundPak |= 0x80000000;
 				}
 			}
-
-			for(index = 0; index < ARRAY_LEN(missionpak_checksums); index++)
-			{
-				if(curpack->checksum == missionpak_checksums[index])
-				{
-					Com_Printf("\n\n"
-							"**************************************************\n"
-							"WARNING: %s is renamed pak file %s%cpak%d.pk3\n"
-							"Running in standalone mode won't work\n"
-							"Please rename, or remove this file\n"
-							"**************************************************\n\n\n",
-							curpack->pakFilename, BASETA, PATH_SEP, index);
-
-					foundTA |= 0x80000000;
-				}
-			}
 		}
 	}
 
-	if(!foundPak && !foundTA && Q_stricmp(com_basegame->string, BASEGAME))
+	if(!foundPak && Q_stricmp(com_basegame->string, BASEGAME))
 	{
 		Cvar_Set("com_standalone", "1");
 	}
@@ -3735,47 +3688,6 @@ static void FS_CheckPak0( void )
 		Com_Error(ERR_FATAL, "%s", errorText);
 	}
 
-	if(!com_standalone->integer && (foundTA & ((1<<NUM_TA_PAKS)-1)) != ((1<<NUM_TA_PAKS)-1)
-			&& (!Q_stricmp(fs_gamedirvar->string, BASETA) || !Q_stricmp(fs_basegame->string, BASETA)))
-	{
-		char errorText[MAX_STRING_CHARS] = "";
-		char gamePath[MAX_OSPATH];
-
-		Com_sprintf(gamePath, sizeof(gamePath), "%s%c%s%c",
-			installPath, PATH_SEP, BASETA, PATH_SEP);
-
-		Q_strcat(errorText, sizeof(errorText),
-				"Quake 3 Team Arena data files are missing. Please copy");
-
-		FS_AppendUserFriendlyPakList(errorText, sizeof(errorText), foundTA, NUM_TA_PAKS);
-
-		Q_strcat(errorText, sizeof(errorText),
-				va(" from the \"%s\" directory in your Quake 3 Team Arena install or CD-ROM to:\n\n"
-				"%s\n\n", BASETA, gamePath));
-
-		Q_strcat(errorText, sizeof(errorText),
-				"Quake 3 Team Arena must be purchased to legitimately obtain pak0. "
-				"Quake 3 Team Arena point release files (pak1 through pak3) "
-				"are freely available. For details see:\n\n"
-				"https://buy.ioquake3.org\n\n");
-
-		if(installHome)
-		{
-			Q_strcat(errorText, sizeof(errorText),
-					va("Also check that every file "
-						"in the \"%s\" directory is present and readable", BASETA));
-		}
-		else
-		{
-			Q_strcat(errorText, sizeof(errorText),
-					va("Also check that your ioq3 executable is in "
-						"the correct place and that every file "
-						"in the \"%s\" directory is present and readable", BASETA));
-		}
-
-		Sys_OpenFolderInFileManager(gamePath, qtrue);
-		Com_Error(ERR_FATAL, "%s", errorText);
-	}
 }
 #endif
 

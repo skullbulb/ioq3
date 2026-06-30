@@ -34,9 +34,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define INVENTORY_PLASMAGUN			11
 #define INVENTORY_BFG10K			13
 #define INVENTORY_GRAPPLINGHOOK		14
-#define INVENTORY_NAILGUN			15
-#define INVENTORY_PROXLAUNCHER		16
-#define INVENTORY_CHAINGUN			17
 //ammo
 #define INVENTORY_SHELLS			18
 #define INVENTORY_BULLETS			19
@@ -46,26 +43,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define INVENTORY_ROCKETS			23
 #define INVENTORY_SLUGS				24
 #define INVENTORY_BFGAMMO			25
-#define INVENTORY_NAILS				26
-#define INVENTORY_MINES				27
-#define INVENTORY_BELT				28
 //powerups
 #define INVENTORY_HEALTH			29
 #define INVENTORY_TELEPORTER		30
 #define INVENTORY_MEDKIT			31
-#define INVENTORY_KAMIKAZE			32
-#define INVENTORY_PORTAL			33
-#define INVENTORY_INVULNERABILITY	34
 #define INVENTORY_QUAD				35
 #define INVENTORY_ENVIRONMENTSUIT	36
 #define INVENTORY_HASTE				37
 #define INVENTORY_INVISIBILITY		38
 #define INVENTORY_REGEN				39
 #define INVENTORY_FLIGHT			40
-#define INVENTORY_SCOUT				41
-#define INVENTORY_GUARD				42
-#define INVENTORY_DOUBLER			43
-#define INVENTORY_AMMOREGEN			44
 
 #define INVENTORY_REDFLAG			45
 #define INVENTORY_BLUEFLAG			46
@@ -77,13 +64,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define ENEMY_HEIGHT				201
 #define NUM_VISIBLE_ENEMIES			202
 #define NUM_VISIBLE_TEAMMATES		203
-
-// if running the mission pack
-#ifdef MISSIONPACK
-
-//#error "running mission pack"
-
-#endif
 
 //item numbers (make sure they are in sync with bg_itemlist in bg_misc.c)
 #define MODELINDEX_ARMORSHARD		1
@@ -126,30 +106,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define MODELINDEX_REDFLAG			34
 #define MODELINDEX_BLUEFLAG			35
 
-// mission pack only defines
-
-#define MODELINDEX_KAMIKAZE			36
-#define MODELINDEX_PORTAL			37
-#define MODELINDEX_INVULNERABILITY	38
-
-#define MODELINDEX_NAILS			39
-#define MODELINDEX_MINES			40
-#define MODELINDEX_BELT				41
-
-#define MODELINDEX_SCOUT			42
-#define MODELINDEX_GUARD			43
-#define MODELINDEX_DOUBLER			44
-#define MODELINDEX_AMMOREGEN		45
-
-#define MODELINDEX_NEUTRALFLAG		46
-#define MODELINDEX_REDCUBE			47
-#define MODELINDEX_BLUECUBE			48
-
-#define MODELINDEX_NAILGUN			49
-#define MODELINDEX_PROXLAUNCHER		50
-#define MODELINDEX_CHAINGUN			51
-
-
 //
 #define WEAPONINDEX_GAUNTLET			1
 #define WEAPONINDEX_MACHINEGUN			2
@@ -161,6 +117,3 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define WEAPONINDEX_PLASMAGUN			8
 #define WEAPONINDEX_BFG					9
 #define WEAPONINDEX_GRAPPLING_HOOK		10
-#define WEAPONINDEX_NAILGUN				11
-#define WEAPONINDEX_PROXLAUNCHER		12
-#define WEAPONINDEX_CHAINGUN			13

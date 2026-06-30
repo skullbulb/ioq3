@@ -23,7 +23,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 // 
 //
 // The font system uses FreeType 2.x to render TrueType fonts for use within the game.
-// As of this writing ( Nov, 2000 ) Team Arena uses these fonts for all of the ui and 
+// These fonts are used for UI and
 // about 90% of the cgame presentation. A few areas of the CGAME were left uses the old 
 // fonts since the code is shared with standard Q3A.
 //
@@ -32,7 +32,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 // The Freetype code also uses some hinting techniques that MIGHT infringe on patents 
 // held by apple so be aware of that also.
 //
-// As of Q3A 1.25+ and Team Arena, we are shipping the game with the font rendering code
+// As of Q3A 1.25+, we are shipping the game with the font rendering code
 // disabled. This removes any potential patent issues and it keeps us from having to 
 // distribute an actual TrueTrype font which is 1. expensive to do and 2. seems to require
 // an act of god to accomplish. 
@@ -46,9 +46,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 // you will end up with a single 18 point data file and image set. Typically you will want to 
 // choose 3 sizes to best approximate the scaling you will be doing in the ui scripting system
 // 
-// In the UI Scripting code, a scale of 1.0 is equal to a 48 point font. In Team Arena, we
+// In the UI Scripting code, a scale of 1.0 is equal to a 48 point font.
 // use three or four scales, most of them exactly equaling the specific rendered size. We 
-// rendered three sizes in Team Arena, 12, 16, and 20. 
+// rendered three sizes, 12, 16, and 20.
 //
 // To generate new font data you need to go through the following steps.
 // 1. delete the fontImage_x_xx.tga files and fontImage_xx.dat files from the fonts path.
@@ -558,4 +558,3 @@ void R_DoneFreeType(void) {
 #endif
 	registeredFontCount = 0;
 }
-
